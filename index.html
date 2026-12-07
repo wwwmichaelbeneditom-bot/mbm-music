@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBM MUSIC APP</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1A0F2E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#1A0F2E;color:#fff;min-height:100vh}
+header{background:#2A1A4A;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{color:#FFD700;font-size:22px}
+header p{color:#C9A0FF;font-size:12px}
+.container{max-width:480px;margin:0 auto;padding:15px;padding-bottom:110px}
+.card{background:#2A1A4A;border-radius:16px;padding:16px;margin-bottom:15px;border:1px solid #3D2A6A}
+h2{color:#FFD700;font-size:17px;margin-bottom:10px}
+p,small{color:#ddd;font-size:13px;line-height:1.5}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #555;background:#1A0F2E;color:#fff;margin:8px 0;font-size:15px}
+button{width:100%;padding:13px;border:none;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
+.btn-gold{background:#FFD700;color:#1A0F2E}
+.btn-purple{background:#7B2FFF;color:#fff}
+.btn-green{background:#25D366;color:#fff}
+.btn-outline{background:transparent;border:1px solid #FFD700;color:#FFD700}
+.btn-copy{background:#FFD700;color:#1A0F2E;padding:8px 14px;width:auto;font-size:13px;margin:0}
+.btn-small{padding:8px;font-size:13px;width:auto}
+.hidden{display:none}
+.cover{width:100%;height:220px;border-radius:14px;background:linear-gradient(135deg,#7B2FFF,#FFD700);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.cover .overlay{background:rgba(0,0,0,.55);position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;width:100%}
+.cover h2{color:#fff;font-size:26px}
+.cover img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;margin-bottom:8px}
+.controls{display:flex;gap:8px;margin:12px 0}
+.controls button{flex:1;padding:12px;font-size:18px}
+.progress{height:8px;background:#444;border-radius:10px;overflow:hidden;margin:10px 0}
+#barra{height:100%;width:0%;background:#FFD700}
+.track{display:flex;justify-content:space-between;align-items:center;background:#1A0F2E;padding:12px;border-radius:10px;margin-bottom:8px;cursor:pointer;border:1px solid #333}
+.track.active{border-color:#FFD700;background:#3D2A6A}
+.track img{width:45px;height:45px;border-radius:8px;object-fit:cover}
+.planos{display:flex;gap:10px}
+.plano{flex:1;background:#1A0F2E;border:2px solid #FFD700;border-radius:12px;padding:12px;text-align:center;cursor:pointer}
+.plano.sel{background:#FFD700;color:#1A0F2E}
+.plano.sel b,.plano.sel small{color:#1A0F2E}
+.plano b{color:#FFD700;font-size:18px}
+.pay-box{background:#1A0F2E;border:1px solid #FFD700;border-radius:12px;padding:12px;margin-top:10px}
+.pay-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+.pedido{background:#1A0F2E;border:1px solid #FFD700;border-radius:12px;padding:12px;margin-bottom:10px}
+.pedido b{color:#FFD700}
+nav{position:fixed;bottom:0;left:0;right:0;background:#2A1A4A;display:flex;padding:10px;gap:8px;max-width:480px;margin:0 auto;z-index:20}
+nav button{flex:1;padding:10px;font-size:12px;background:#1A0F2E;color:#fff}
+nav button.active{background:#FFD700;color:#1A0F2E}
+.center{text-align:center}
+.msg{background:#1A0F2E;border:1px solid #333;padding:10px;border-radius:10px;margin-bottom:8px;font-size:13px}
+.fab{position:fixed;bottom:75px;right:15px;width:55px;height:55px;border-radius:50%;background:#25D366;font-size:24px;z-index:30;display:flex;align-items:center;justify-content:center}
+.preview-capa{width:100%;height:120px;object-fit:cover;border-radius:12px;display:none;margin-top:8px;border:1px solid #FFD700}
+label{font-size:13px;color:#FFD700;font-weight:bold}
+#btn-instalar{background:#FFD700;color:#1A0F2E;display:none}
+</style>
+</head>
+<body>
+<header><h1>MBM MUSIC APP</h1><p>Michael Mambo • Moçambique</p></header>
+<div class="container">
+<button id="btn-instalar" onclick="instalarApp()">📲 Instalar APP no Telefone</button>
+
+<div id="tela-login" class="card">
+<h2>Bem-vindo ao MBM Music</h2>
+<p>Entra com o teu nome e número</p>
+<input id="nome-user" placeholder="Teu nome ex: Claudia">
+<input id="telefone" type="tel" placeholder="+258 84 283 5675" value="+258 ">
+<button class="btn-gold" onclick="entrar()">Entrar</button>
+<p><small>Admin? <a href="#" style="color:#FFD700" onclick="mostrarAdminLogin()">Entrar no Painel Admin 🔒</a></small></p>
+<div id="admin-login" class="hidden">
+<input id="senha-admin" type="password" placeholder="Senha do Admin">
+<button class="btn-purple" onclick="entrarAdmin()">Entrar no Painel Admin</button>
+<p><small>Para mudar o PIN: abre o código, procura <b>mbm123</b> (aparece 2 vezes) e troca pelo teu PIN novo nos 2 lugares.</small></p>
+</div>
+</div>
+
+<div id="tela-app" class="hidden">
+<div class="card center">
+<div class="cover" id="capa-box"><div class="overlay"><img id="capa-img" src="" style="display:none"><h2 id="titulo-musica">Nto Kina</h2><p id="artista-musica">Michael Mambo</p><p style="margin-top:8px">🎵 MBM MUSIC</p></div></div>
+<p style="margin-top:10px" id="status">A tocar: <b>Nto Kina</b> • <span id="tempo">0:00 / 0:30 - Prévia Grátis</span></p>
+<div class="progress"><div id="barra"></div></div>
+<div class="controls"><button class="btn-purple" onclick="anterior()">⏮</button><button class="btn-gold" id="btn-play" onclick="togglePlay()">▶️ Play</button><button class="btn-purple" onclick="proxima()">⏭</button></div>
+<button class="btn-outline" onclick="pausar()">⏸ Pausa</button>
+<p id="aviso-plano" style="margin-top:10px;color:#FFD700">Sem pagamento: só 3 músicas grátis por dia. Hoje já ouviste <b id="contagem">0</b>/3.</p>
+<audio id="audio" preload="metadata"></audio>
+</div>
+
+<div class="card"><h2>Álbuns & Músicas</h2>
+<select id="filtro-album" onchange="renderLista()"><option value="todos">Todos os Álbuns</option><option value="Nto Kina">Álbum: Nto Kina - Michael Mambo</option><option value="Niswelen'kamah">Álbum: Niswelen'kamah - Michael Mambo</option></select>
+<div id="lista"></div></div>
+
+<div class="card"><h2>Escolhe o Teu Plano</h2>
+<div class="planos">
+<div class="plano" onclick="escolherPlano('30 MT - 14 dias',this)"><b>30 MT</b><br><small>14 dias</small><br><small>Acesso ilimitado</small></div>
+<div class="plano" onclick="escolherPlano('60 MT - 30 dias',this)"><b>60 MT</b><br><small>30 dias</small><br><small>Acesso ilimitado</small></div>
+</div>
+<p id="plano-escolhido" style="margin-top:10px;color:#FFD700">Nenhum plano escolhido ainda.</p>
+<p id="codigo-gerado" style="color:#25D366;font-weight:bold"></p></div>
+
+<div class="card"><h2>Pagamento via:</h2>
+<select id="metodo" onchange="mostrarDadosPag()"><option value="M-Pesa">M-Pesa</option><option value="e-Mola">e-Mola</option><option value="BIM">BIM</option></select>
+<div id="dados-pag" class="pay-box"></div>
+<p style="margin-top:10px">1. Copia o número e faz transferência<br>2. Clica em Confirmar via WhatsApp<br>3. O Admin confirma com o teu código e libera.</p>
+<button class="btn-green" onclick="confirmarWhatsApp()">Confirmar via WhatsApp 📲</button>
+<button class="btn-outline" onclick="simularPagamento()">Já paguei - Pedir liberação (Teste)</button>
+<p id="msg-pagamento"></p></div>
+
+<div class="card"><h2>🛠️ Suporte Técnico</h2>
+<p>Número: <b>+258 84 283 5675</b></p>
+<button class="btn-green" onclick="window.location.href='tel:+258842835675'">📞 Ligar Agora</button>
+<button class="btn-green" onclick="window.open('https://wa.me/258842835675?text='+encodeURIComponent('Olá Suporte MBM, preciso de ajuda'),'_blank')">💬 WhatsApp Suporte</button>
+<h2 style="margin-top:16px">💬 Deixa a tua opinião / reclamação</h2>
+<div id="lista-mensagens"></div>
+<textarea id="msg-suporte" rows="2" placeholder="Escreve a tua opinião ou reclamação..."></textarea>
+<button class="btn-gold" onclick="enviarMsg()">Enviar Mensagem</button>
+<button class="btn-outline" onclick="enviarMsgWhats()">Enviar também via WhatsApp</button></div>
+
+<div class="card center"><p><small>Sem download. Só ouvir dentro do app.<br>MBM MUSIC APP © 2026 - Michael Mambo</small></p></div>
+</div>
+
+<div id="tela-admin" class="hidden">
+<div class="card"><h2>Painel Admin 🔒 SÓ TU</h2><p>Bem-vindo, Michael Mambo!</p><p>Pedidos pendentes: <b id="total-pedidos">0</b></p></div>
+<div class="card"><h2>📥 Pedidos de Pagamento - Dar Acesso</h2><div id="lista-pedidos"></div><button class="btn-purple" onclick="renderPedidos()">Atualizar Pedidos</button></div>
+<div class="card"><h2>Minhas Músicas</h2><div id="lista-admin"></div></div>
+<div class="card"><h2>Adicionar Música - Direto do Telefone</h2>
+<p><small>Escolhe do telefone, sobe sozinho para a nuvem, sem colar link.</small></p>
+<label>📁 Música do Telefone</label>
+<input type="file" id="file-musica" accept="audio/*" onchange="uploadMusica(this)">
+<p id="status-musica" style="color:#25D366"></p>
+<input id="novo-link" placeholder="Link MP3 - preenche sozinho depois do upload">
+<label>🖼️ Capa do Telefone</label>
+<input type="file" id="file-capa" accept="image/*" onchange="uploadCapa(this)">
+<p id="status-capa" style="color:#25D366"></p>
+<input id="nova-capa" placeholder="Link da Capa - preenche sozinho" oninput="previewCapa(this.value)">
+<img id="preview-capa-img" class="preview-capa">
+<input id="nova-musica" placeholder="Nome da música">
+<input id="novo-artista" placeholder="Artista ex: Michael Mambo">
+<input id="novo-album" placeholder="Álbum ex: Nto Kina">
+<button class="btn-gold" onclick="adicionarMusica()">Adicionar Música +</button></div>
+<div class="card"><h2>Mensagens de Suporte</h2><div id="lista-admin-msgs"></div><button class="btn-purple" onclick="renderAdminMsgs()">Atualizar Mensagens</button></div>
+<div class="card"><h2>Gerir Planos</h2><p>30 MT = 14 dias<br>60 MT = 30 dias</p><button class="btn-outline" onclick="sairAdmin()">Sair do Painel Admin</button></div>
+</div>
+</div>
+
+<a class="fab" href="https://wa.me/258842835675?text=Ol%C3%A1%20MBM%20MUSIC" target="_blank">💬</a>
+<nav id="nav" class="hidden"><button class="active" onclick="mostrar('app')">🎵 Músicas</button><button onclick="mostrar('admin')">🔒 Admin</button><button onclick="sair()">Sair</button></nav>
+
+<script>
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('btn-instalar').style.display='block';});
+function instalarApp(){ if(deferredPrompt){deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{deferredPrompt=null; document.getElementById('btn-instalar').style.display='none';});} else { alert('No Chrome Android: clica nos 3 pontinhos > Instalar aplicação / Adicionar à tela inicial'); } }
+document.addEventListener('contextmenu',e=>e.preventDefault());
+const CLOUD="ihwhwbnq";
+const PRESET="mbm_upload";
+let musicas=[
+{titulo:"Nto Kina",artista:"Michael Mambo",album:"Nto Kina",url:"https://res.cloudinary.com/ihwhwbnq/video/upload/Michael_Popopo_Boy___nto_kina.mp3",capa:""},
+{titulo:"Niswelen'kamah",artista:"Michael Mambo",album:"Niswelen'kamah",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",capa:""},
+{titulo:"Música Nova 1",artista:"Michael Mambo",album:"Nto Kina",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",capa:""},
+];
+let indice=0,plano="",temAcesso=false,codigoAtual="",audio=document.getElementById('audio'),intervalo;
+let hoje=new Date().toDateString();
+let ouvidas=parseInt(localStorage.getItem('mbm_ouvidas_'+hoje)||'0');
+let msgs=JSON.parse(localStorage.getItem('mbm_msgs')||'[]');
+let pedidos=JSON.parse(localStorage.getItem('mbm_pedidos')||'[]');
+function gerarCodigo(){ codigoAtual='MBM-'+Math.floor(1000+Math.random()*9000); return codigoAtual; }
+function atualizarContagem(){let el=document.getElementById('contagem'); if(el) el.innerText=ouvidas;}
+function entrar(){ let tel=document.getElementById('telefone').value, nome=document.getElementById('nome-user').value; if(tel.length<9||!nome){alert('Escreve teu nome e número completo');return;} localStorage.setItem('mbm_tel',tel); localStorage.setItem('mbm_nome',nome); document.getElementById('tela-login').classList.add('hidden'); document.getElementById('tela-app').classList.remove('hidden'); document.getElementById('nav').classList.remove('hidden'); renderLista(); carregarMusica(0); mostrarDadosPag(); renderMsgs(); atualizarContagem(); }
+function mostrarAdminLogin(){document.getElementById('admin-login').classList.remove('hidden');}
+function entrarAdmin(){ let s=document.getElementById('senha-admin').value; if(s==='mbm123'){ document.getElementById('tela-login').classList.add('hidden'); document.getElementById('tela-app').classList.add('hidden'); document.getElementById('tela-admin').classList.remove('hidden'); document.getElementById('nav').classList.remove('hidden'); renderAdmin(); renderPedidos(); renderAdminMsgs(); } else alert('Senha errada!'); }
+function sairAdmin(){ document.getElementById('tela-admin').classList.add('hidden'); document.getElementById('tela-app').classList.remove('hidden'); }
+function sair(){location.reload();}
+function mostrar(t){ if(t==='app'){document.getElementById('tela-admin').classList.add('hidden');document.getElementById('tela-app').classList.remove('hidden');} if(t==='admin'){let s=prompt('Senha do Admin:'); if(s==='mbm123'){document.getElementById('tela-app').classList.add('hidden');document.getElementById('tela-admin').classList.remove('hidden');renderAdmin();renderPedidos();renderAdminMsgs();} else alert('Senha errada!');} }
+function copiar(txt){ navigator.clipboard.writeText(txt).then(()=>alert('Copiado: '+txt)); }
+function mostrarDadosPag(){ let m=document.getElementById('metodo').value, box=document.getElementById('dados-pag'); if(m==='M-Pesa') box.innerHTML=`<b>M-Pesa</b><div class="pay-row"><span>Nome: Michael Mambo</span></div><div class="pay-row"><b>84 283 5675</b> <button class="btn-copy" onclick="copiar('842835675')">Copiar</button></div>`; if(m==='e-Mola') box.innerHTML=`<b>e-Mola</b><div class="pay-row"><span>Nome: Michael Mambo</span></div><div class="pay-row"><b>87 283 5675</b> <button class="btn-copy" onclick="copiar('872835675')">Copiar</button></div>`; if(m==='BIM') box.innerHTML=`<b>BIM - Michael Mambo</b><div class="pay-row"><span>Conta: <b>357003457</b></span> <button class="btn-copy" onclick="copiar('357003457')">Copiar</button></div><div class="pay-row"><span>NIB: <b>000100000035700345757</b></span> <button class="btn-copy" onclick="copiar('000100000035700345757')">Copiar</button></div><div class="pay-row"><span>NUIB: <b>202410000485505</b></span> <button class="btn-copy" onclick="copiar('202410000485505')">Copiar</button></div>`; }
+function renderLista(){ let filtro=document.getElementById('filtro-album').value, html=""; musicas.forEach((m,i)=>{ if(filtro!=='todos' && m.album!==filtro) return; let bloqueado=!temAcesso && i>=3; html+=`<div class="track ${i===indice?'active':''}" onclick="escolher(${i})"><div style="display:flex;gap:10px;align-items:center">${m.capa?`<img src="${m.capa}">`:''}<div><b>${m.titulo}</b><br><span>${m.artista} • Álbum: ${m.album} ${bloqueado?'• 🔒':''}</span></div></div><span>${bloqueado?'🔒':'▶️'}</span></div>`; }); document.getElementById('lista').innerHTML=html; }
+function renderAdmin(){ let html=""; musicas.forEach((m,i)=>{html+=`<p>${m.capa?'📷 ':''}• ${m.titulo} - ${m.artista} • Álbum: ${m.album} <button class="btn-small btn-outline" onclick="removerMusica(${i})">Remover</button></p>`}); document.getElementById('lista-admin').innerHTML=html; }
+function removerMusica(i){ if(confirm('Remover '+musicas[i].titulo+'?')){ musicas.splice(i,1); renderLista(); renderAdmin(); } }
+function carregarMusica(i){ indice=i; audio.src=musicas[i].url; document.getElementById('titulo-musica').innerText=musicas[i].titulo; document.getElementById('artista-musica').innerText=musicas[i].artista; let capaImg=document.getElementById('capa-img'); let capaBox=document.getElementById('capa-box'); if(musicas[i].capa){ capaImg.src=musicas[i].capa; capaImg.style.display='block'; capaBox.style.backgroundImage=`url(${musicas[i].capa})`; } else { capaImg.style.display='none'; capaBox.style.backgroundImage='none'; } document.getElementById('status').innerHTML=`A tocar: <b>${musicas[i].titulo}</b> • <span id="tempo">0:00 / 0:30 - Prévia Grátis</span>`; document.getElementById('barra').style.width='0%'; renderLista(); }
+function escolher(i){ if(!temAcesso && i>=3){alert('Esta música é só para quem pagou. Escolhe um plano 30 MT ou 60 MT.');return;} if(!temAcesso && ouvidas>=3){alert('Já ouviste 3 músicas grátis hoje. Escolhe um plano.');return;} carregarMusica(i); play(); }
+function play(){ if(!temAcesso){ audio.currentTime=0; audio.play(); document.getElementById('btn-play').innerText='⏸ Pausa'; ouvidas++; localStorage.setItem('mbm_ouvidas_'+hoje,ouvidas); atualizarContagem(); clearInterval(intervalo); intervalo=setInterval(()=>{let t=audio.currentTime; document.getElementById('barra').style.width=Math.min(t/30*100,100)+'%'; let el=document.getElementById('tempo'); if(el) el.innerText=`0:${Math.floor(t).toString().padStart(2,'0')} / 0:30 - Prévia Grátis`; if(t>=30){audio.pause();clearInterval(intervalo);alert('Prévia terminou! Escolhe um plano.');document.getElementById('btn-play').innerText='▶️ Play';}},500); } else { audio.play(); document.getElementById('btn-play').innerText='⏸ Pausa'; clearInterval(intervalo); intervalo=setInterval(()=>{let t=audio.currentTime,d=audio.duration||200; document.getElementById('barra').style.width=(t/d*100)+'%'; let el=document.getElementById('tempo'); if(el) el.innerText=`Acesso Total - ${Math.floor(t/60)}:${Math.floor(t%60).toString().padStart(2,'0')}`;},500);} }
+function togglePlay(){ if(audio.paused){play();} else {pausar();} }
+function pausar(){audio.pause();clearInterval(intervalo);document.getElementById('btn-play').innerText='▶️ Play';}
+function proxima(){ let n=(indice+1)%musicas.length; if(!temAcesso && n>=3){alert('Bloqueado. Escolhe um plano.');return;} carregarMusica(n); play(); }
+function anterior(){ let n=(indice-1+musicas.length)%musicas.length; carregarMusica(n); play(); }
+function escolherPlano(p,el){ plano=p; gerarCodigo(); document.querySelectorAll('.plano').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); document.getElementById('plano-escolhido').innerText='Plano escolhido: '+p; document.getElementById('codigo-gerado').innerText='Teu código: '+codigoAtual+' - Guarda e manda no WhatsApp'; }
+function confirmarWhatsApp(){ if(!plano){alert('Primeiro escolhe um plano: 30 MT ou 60 MT');return;} if(!codigoAtual) gerarCodigo(); let metodo=document.getElementById('metodo').value, nome=localStorage.getItem('mbm_nome')||document.getElementById('nome-user').value, tel=localStorage.getItem('mbm_tel')||document.getElementById('telefone').value; pedidos.push({nome,tel,plano,metodo,codigo:codigoAtual,data:new Date().toLocaleString(),status:'pendente'}); localStorage.setItem('mbm_pedidos',JSON.stringify(pedidos)); let msg=encodeURIComponent(`Olá MBM MUSIC! Quero confirmar pagamento.\nNome: ${nome}\nNúmero: ${tel}\nPlano: ${plano}\nMétodo: ${metodo}\nCódigo: ${codigoAtual}`); window.open(`https://wa.me/258842835675?text=${msg}`,'_blank'); document.getElementById('msg-pagamento').innerText='Pedido guardado! Código: '+codigoAtual+' - O Admin vai ver no Painel.'; }
+function simularPagamento(){ temAcesso=true; document.getElementById('aviso-plano').innerText='✅ Acesso liberado!'; document.getElementById('aviso-plano').style.color='#25D366'; alert('Acesso liberado para teste!'); play(); }
+function previewCapa(url){ let img=document.getElementById('preview-capa-img'); if(url){img.src=url; img.style.display='block';} else {img.style.display='none';} }
+function adicionarMusica(){ let nome=document.getElementById('nova-musica').value, link=document.getElementById('novo-link').value, art=document.getElementById('novo-artista').value||'Michael Mambo', alb=document.getElementById('novo-album').value||'Nto Kina', capa=document.getElementById('nova-capa').value||''; if(!nome||!link){alert('Escreve nome e faz upload da música primeiro');return;} musicas.push({titulo:nome,artista:art,album:alb,url:link,capa}); renderLista(); renderAdmin(); alert('Música adicionada!'); document.getElementById('nova-musica').value=''; document.getElementById('novo-link').value=''; document.getElementById('nova-capa').value=''; document.getElementById('preview-capa-img').style.display='none'; document.getElementById('status-musica').innerText=''; document.getElementById('status-capa').innerText=''; }
+function renderPedidos(){ let html=""; if(pedidos.length===0) html='<p><small>Nenhum pedido ainda.</small></p>'; pedidos.forEach((p,i)=>{ html+=`<div class="pedido"><b>${p.nome}</b> • ${p.status==='liberado'?'✅ Liberado':'⏳ Pendente'}<br>Número: <b>${p.tel}</b><br>Plano: <b>${p.plano}</b> • ${p.metodo}<br>Código: <b>${p.codigo}</b><br><small>${p.data}</small><br>${p.status==='pendente'?`<button class="btn-green" onclick="darAcesso(${i})">✅ Dar Acesso</button>`:`<button class="btn-outline" onclick="tirarAcesso(${i})">Tirar Acesso</button>`}</div>`; }); document.getElementById('lista-pedidos').innerHTML=html; let tot=document.getElementById('total-pedidos'); if(tot) tot.innerText=pedidos.filter(p=>p.status==='pendente').length; }
+function darAcesso(i){ pedidos[i].status='liberado'; localStorage.setItem('mbm_pedidos',JSON.stringify(pedidos)); renderPedidos(); alert('Acesso dado para '+pedidos[i].nome+' - '+pedidos[i].plano); }
+function tirarAcesso(i){ pedidos[i].status='pendente'; localStorage.setItem('mbm_pedidos',JSON.stringify(pedidos)); renderPedidos(); alert('Acesso tirado.'); }
+function enviarMsg(){ let txt=document.getElementById('msg-suporte').value; if(!txt){alert('Escreve a mensagem');return;} let nome=localStorage.getItem('mbm_nome')||'Visitante'; msgs.push({nome,txt,data:new Date().toLocaleString()}); localStorage.setItem('mbm_msgs',JSON.stringify(msgs)); document.getElementById('msg-suporte').value=''; renderMsgs(); alert('Mensagem enviada!'); }
+function enviarMsgWhats(){ let txt=document.getElementById('msg-suporte').value; if(!txt){alert('Escreve a mensagem');return;} let nome=localStorage.getItem('mbm_nome')||''; window.open('https://wa.me/258842835675?text='+encodeURIComponent(`Opinião/Reclamação MBM - ${nome}: ${txt}`),'_blank'); }
+function renderMsgs(){ let html=""; msgs.slice(-5).reverse().forEach(m=>{html+=`<div class="msg"><b>${m.nome}</b> • <small>${m.data}</small><br>${m.txt}</div>`}); document.getElementById('lista-mensagens').innerHTML=html||'<p><small>Ainda sem mensagens.</small></p>'; }
+function renderAdminMsgs(){ let html=""; msgs.forEach(m=>{html+=`<div class="msg"><b>${m.nome}</b> • ${m.data}<br>${m.txt}</div>`}); document.getElementById('lista-admin-msgs').innerHTML=html||'Sem mensagens ainda.'; }
+async function uploadMusica(input){ let file=input.files[0]; if(!file) return; document.getElementById('status-musica').innerText="A subir... espera..."; let fd=new FormData(); fd.append('file',file); fd.append('upload_preset',PRESET); fd.append('folder','mbm_music'); try{ let res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/video/upload`,{method:'POST',body:fd}); let data=await res.json(); if(data.secure_url){ document.getElementById('novo-link').value=data.secure_url; if(!document.getElementById('nova-musica').value) document.getElementById('nova-musica').value=file.name.replace(/\.[^/.]+$/,""); document.getElementById('status-musica').innerText="✅ Música na nuvem!"; alert('Música subida!'); } else { alert('Erro: '+(data.error?.message||'tenta de novo')); document.getElementById('status-musica').innerText="Erro"; } }catch(e){ alert('Erro de internet, tenta de novo'); } }
+async function uploadCapa(input){ let file=input.files[0]; if(!file) return; document.getElementById('status-capa').innerText="A subir capa..."; let fd=new FormData(); fd.append('file',file); fd.append('upload_preset',PRESET); fd.append('folder','mbm_music'); try{ let res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`,{method:'POST',body:fd}); let data=await res.json(); if(data.secure_url){ document.getElementById('nova-capa').value=data.secure_url; previewCapa(data.secure_url); document.getElementById('status-capa').innerText="✅ Capa na nuvem!"; } else alert('Erro capa'); }catch(e){ alert('Erro internet'); } }
+audio.onended=()=>{proxima();};
+mostrarDadosPag();
+</script>
+</body>
+</html>
