@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MBM MUSIC APP</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1A0F2E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#0F0A1E;color:#fff;padding-bottom:110px}
+header{position:sticky;top:0;z-index:10;background:#1A0F2E;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2A1B4A;gap:8px}
+.logo{font-weight:900;font-size:19px;white-space:nowrap}.logo span{color:#FFD700}
+.installRow{display:flex;gap:5px}
+.installBtn{border:0;border-radius:10px;padding:7px 8px;font-weight:800;cursor:pointer;font-size:11px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.installBtn small{font-size:9px;font-weight:600;opacity:.8}
+.btn{border:0;border-radius:16px;padding:10px 14px;font-weight:700;cursor:pointer}
+.btn-gold{background:#FFD700;color:#1A0F2E}.btn-outline{background:transparent;color:#FFD700;border:1.5px solid #FFD700}
+.btn-green{background:#25D366;color:#fff}.btn-red{background:#FF3B30;color:#fff}.btn-blue{background:#007AFF;color:#fff}.btn-gray{background:#444;color:#fff}
+.wrap{padding:14px}
+.card{background:#1E1438;border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+h2{margin:0 0 10px;font-size:17px} h3{margin:14px 0 6px}
+input,select,textarea{width:100%;background:#2A1E55;border:1px solid #3A2B6B;color:#fff;border-radius:14px;padding:12px;margin:6px 0;outline:none;font-size:15px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:0 14px}
+.tab{white-space:nowrap;background:#1E1438;color:#ccc;border:0;border-radius:999px;padding:9px 16px}
+.tab.active{background:#FFD700;color:#1A0F2E;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.album{background:#1E1438;border-radius:18px;overflow:hidden;text-align:center;padding-bottom:8px;cursor:pointer}
+.album img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.album b{font-size:12px;display:block;padding:6px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.album small{color:#A99ED6;font-size:11px}
+.track{display:flex;align-items:center;gap:10px;background:#241A4D;border-radius:16px;padding:8px;margin-bottom:8px}
+.track img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.track div{flex:1;min-width:0}.track b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track small{color:#A99ED6}
+.playBtn{width:38px;height:38px;border-radius:50%;background:#FFD700;border:0;font-size:16px}
+#player{position:fixed;left:12px;right:12px;bottom:12px;background:#FFD700;color:#1A0F2E;border-radius:20px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 10px 25px rgba(0,0,0,.5);z-index:20}
+#player img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+#playerInfo{flex:1;min-width:0}#playerInfo b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player button{border:0;background:#1A0F2E;color:#FFD700;width:36px;height:36px;border-radius:50%;font-size:16px}
+.badge{background:#FFD700;color:#1A0F2E;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+.hidden{display:none!important}
+.loginScreen{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.loginScreen .bigNote{font-size:90px;line-height:1}
+.loginScreen h1{font-size:32px;margin:10px 0 4px}.loginScreen h1 span{color:#FFD700}
+.loginScreen .slogan{color:#FFD700;font-style:italic;font-size:16px;margin:6px 0 20px}
+.payMethod{background:#241A4D;border:2px solid #3A2B6B;border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer}
+.payMethod.active{border-color:#FFD700}
+.payDetail{background:#1A0F2E;border-radius:12px;padding:12px;margin-top:10px;font-size:14px}
+.copyRow{display:flex;gap:8px;align-items:center;background:#2A1E55;border-radius:10px;padding:8px 10px;margin:6px 0}
+.copyRow b{flex:1;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<div id="loginScreen" class="loginScreen">
+<div class="bigNote">🎵</div>
+<h1>Bem-vindo a <br>MBM <span>MUSIC</span></h1>
+<p class="slogan">"Música é cultura e terapia da alma"</p>
+<div class="card" style="width:100%;max-width:380px;text-align:left">
+<h3 style="margin:0 0 6px">🔐 Login do Ouvinte</h3>
+<p style="font-size:12px;color:#CFC6FF;margin:0 0 8px">Nome + Número para entrar.</p>
+<input id="nomeInput" placeholder="Teu nome completo...">
+<input id="numeroInput" placeholder="Teu número - ex: 842835675" type="tel">
+<button class="btn btn-gold" onclick="loginUser()" style="width:100%">Entrar ✅</button>
+<p id="loginError" style="font-size:12px;color:#FF6B6B"></p>
+</div>
+</div>
+<div id="mainApp" class="hidden">
+<header>
+<div class="logo">MBM <span>MUSIC</span></div>
+<div class="installRow">
+<button class="installBtn" style="background:#3DDC84;color:#000" onclick="installAndroid()">🤖<span>Android</span><small>1 clique</small></button>
+<button class="installBtn" style="background:#fff;color:#000" onclick="installIPhone()">🍎<span>iPhone</span><small>1 clique</small></button>
+<button class="btn btn-outline" onclick="showTab('admin')" style="padding:7px 10px;font-size:12px">ADM</button>
+</div>
+</header>
+<div class="tabs">
+<button class="tab active" onclick="showTab('home',this)">🏠 Início</button>
+<button class="tab" onclick="showTab('albums',this)">💿 Álbuns</button>
+<button class="tab" onclick="showTab('tracks',this)">🎵 Faixas</button>
+<button class="tab" onclick="showTab('feedback',this)">💬 Opiniões</button>
+<button class="tab" onclick="showTab('pay',this)">💎 Planos</button>
+<button class="tab" onclick="showTab('admin',this)">🔐 ADM</button>
+</div>
+<div class="wrap">
+<div id="tab-home">
+<div class="card"><h2>👋 Bem-vindo, <span id="userName">Ouvinte</span> <span id="planBadge" class="badge">GRÁTIS</span></h2>
+<p style="font-size:13px;color:#CFC6FF">Logado como: <b id="loggedName"></b> • <b id="loggedPhone"></b> <button class="btn btn-gray" onclick="logoutUser()" style="padding:5px 10px;font-size:12px">Sair</button></p>
+<p style="font-size:13px;color:#FFD700;margin-top:10px">🎧 Grátis usadas: <b id="freeCount">0</b>/3</p></div>
+<div class="card"><h2>🔥 Destaques</h2><div id="featured" class="grid"></div></div>
+</div>
+<div id="tab-albums" class="hidden"><div class="card"><h2>💿 Álbuns - Miniaturas</h2><div id="albumsGrid" class="grid"></div></div></div>
+<div id="tab-tracks" class="hidden"><div class="card"><h2>🎵 Faixas</h2><div id="tracksList"></div></div></div>
+<div id="tab-feedback" class="hidden">
+<div class="card"><h2>⭐ Opinião</h2><input id="fbNome" placeholder="Teu nome"><textarea id="fbOpiniao" placeholder="O que achaste?"></textarea><button class="btn btn-gold" onclick="sendOpiniao()">Enviar Opinião → Para ADM</button><p style="font-size:12px;color:#A99ED6">NÃO vai para WhatsApp, vai para ADM.</p></div>
+<div class="card"><h2>⚠️ Reclamação</h2><input id="recNome" placeholder="Teu nome"><textarea id="recTexto" placeholder="Descreve o problema..."></textarea><button class="btn btn-red" onclick="sendReclamacao()">Enviar Reclamação → Para ADM</button></div>
+<div class="card"><h2>💬 WhatsApp</h2><a href="https://wa.me/258842835675?text=Olá%20MBM%20Music!" target="_blank"><button class="btn btn-green" style="width:100%">🟢 Abrir WhatsApp - 842 835 675</button></a><p style="font-size:12px;color:#A99ED6">SÓ este botão vai para WhatsApp.</p></div>
+<div class="card"><h2>📩 Opiniões de outros</h2><div id="opinionsList"></div></div>
+</div>
+<div id="tab-pay" class="hidden">
+<div class="card"><h2>💎 Planos - Aprovação ADM</h2><p style="font-size:13px;color:#CFC6FF">1. Escolhe o plano • 2. Clica no método para ver o número • 3. Copia • 4. Paga • 5. Clica Já Paguei</p>
+<select id="planSelect"><option value="14 DIAS - 30 MT">14 DIAS - 30 MT</option><option value="MENSAL - 60 MT">MENSAL - 60 MT</option></select>
+<h3>💳 Escolhe como pagar - Clica para ver o número:</h3>
+<div class="payMethod" onclick="togglePay('mpesa',this)">
+<b>📱 M-Pesa</b><span style="float:right">▼</span>
+<div id="pay-mpesa" class="payDetail hidden">
+<p style="margin:0 0 6px;color:#CFC6FF">Copia o número para pagar:</p>
+<div class="copyRow"><b>842835675</b><button class="btn btn-gold" onclick="event.stopPropagation();copyText('842835675')">📋 Copiar</button></div>
+<p style="font-size:12px;color:#A99ED6;margin:0">Nome: Michael Mambo</p>
+</div>
+</div>
+<div class="payMethod" onclick="togglePay('emola',this)">
+<b>📱 E-mola</b><span style="float:right">▼</span>
+<div id="pay-emola" class="payDetail hidden">
+<p style="margin:0 0 6px;color:#CFC6FF">Copia o número para pagar:</p>
+<div class="copyRow"><b>842835675</b><button class="btn btn-gold" onclick="event.stopPropagation();copyText('842835675')">📋 Copiar</button></div>
+<p style="font-size:12px;color:#A99ED6;margin:0">Nome: Michael Mambo</p>
+</div>
+</div>
+<div class="payMethod" onclick="togglePay('bim',this)">
+<b>🏦 Mi-BIM / BIM</b><span style="float:right">▼</span>
+<div id="pay-bim" class="payDetail hidden">
+<p style="margin:0;color:#CFC6FF">Nº da Conta:</p>
+<div class="copyRow"><b>357003457</b><button class="btn btn-gold" onclick="event.stopPropagation();copyText('357003457')">📋 Copiar</button></div>
+<p style="margin:8px 0 0;color:#CFC6FF">NIB - MZN:</p>
+<div class="copyRow"><b>000100000035700345757</b><button class="btn btn-gold" onclick="event.stopPropagation();copyText('000100000035700345757')">📋 Copiar</button></div>
+<p style="margin:8px 0 0;color:#CFC6FF">NUIB - MZN:</p>
+<div class="copyRow"><b>202410000485505</b><button class="btn btn-gold" onclick="event.stopPropagation();copyText('202410000485505')">📋 Copiar</button></div>
+<p style="font-size:12px;color:#A99ED6;margin:8px 0 0">Nome: Michael Mambo</p>
+</div>
+</div>
+<input id="payNome" placeholder="Teu nome / número"><input id="payRef" placeholder="Referência M-Pesa / e-Mola / BIM">
+<button class="btn btn-gold" onclick="requestPayment()" style="width:100%">Já Paguei - Enviar Pedido ao ADM</button><p id="payStatus" style="font-size:13px;color:#FFD700"></p>
+<hr style="border-color:#3A2B6B"><p style="font-size:13px">ADM já aprovou? Escreve o mesmo nome que usaste no pagamento:</p>
+<input id="checkNome" placeholder="Teu nome do pagamento"><button class="btn btn-blue" onclick="checkApproval()" style="width:100%">✅ Verificar Minha Aprovação</button></div>
+</div>
+<div id="tab-admin" class="hidden">
+<div class="card"><h2>🔐 Painel ADM</h2>
+<p style="font-size:13px;color:#CFC6FF">Entra com Nome + Número, como antes.</p>
+<input id="adminNome" placeholder="Nome do ADM - ex: Michael">
+<input id="adminNumero" placeholder="Número do ADM - ex: 842835675">
+<button class="btn btn-gold" onclick="loginAdmin()" style="width:100%">Entrar como ADM</button>
+<div id="adminArea" class="hidden">
+<h3>⬆ 1. SUBIR MÚSICA DIRETO - Sem colar link!</h3>
+<input id="upTitle" placeholder="Título da música">
+<input id="upArtist" placeholder="Artista">
+<input id="upAlbum" placeholder="Álbum">
+<label style="font-size:13px;color:#FFD700">📸 Capa (imagem):</label><input type="file" id="upCoverFile" accept="image/*">
+<label style="font-size:13px;color:#FFD700">🎵 Música (MP3):</label><input type="file" id="upFile" accept="audio/*">
+<button class="btn btn-gold" onclick="uploadMusic()" style="width:100%">Subir Música Direto</button><p id="uploadStatus"></p>
+<h3>🎵 2. MINHAS MÚSICAS</h3><div id="adminTracks"></div>
+<h3>👥 2.5 OUVINTES LOGADOS</h3><div id="usersList"></div>
+<h3>⏳ 3. PEDIDOS - Dar Acesso Ilimitado</h3><div id="requestsList"></div>
+<h3>💬 4. OPINIÕES</h3><div id="adminOpinions"></div>
+<h3>⚠️ 5. RECLAMAÇÕES</h3><div id="adminComplaints"></div>
+<button class="btn btn-gray" onclick="logoutAdmin()" style="width:100%;margin-top:14px">Sair do ADM</button>
+</div></div>
+</div>
+</div>
+</div>
+<div id="player"><img id="pCover" src="https://via.placeholder.com/100/FFD700/1A0F2E?text=MBM"><div id="playerInfo"><b id="pTitle">-</b><small id="pArtist">-</small></div><button onclick="togglePlay()">⏯</button><button onclick="closePlayer()">✕</button></div>
+<audio id="audio"></audio>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, push, onValue, update, get, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const firebaseConfig = { apiKey: "AIzaSyDoCwUK--osmjukZps05L5Q_GnKPLfx6VE", authDomain: "mbm-music-aa2c5.firebaseapp.com", databaseURL: "https://mbm-music-aa2c5-default-rtdb.firebaseio.com", projectId: "mbm-music-aa2c5", storageBucket: "mbm-music-aa2c5.firebasestorage.app", messagingSenderId: "137524346299", appId: "1:137524346299:web:51de2e20a7732ffec9189e" };
+const CLOUD_NAME = "ihwhwbnq";
+const PRESET = "mbm_upload";
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+let allTracks=[], allTracksKeys=[], currentIdx=0, freeUsed=parseInt(localStorage.getItem('mbm_free')||'0'), isUnlimited=localStorage.getItem('mbm_unlimited')==='1';
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+window.installAndroid=async()=>{
+  if(deferredPrompt){ deferredPrompt.prompt(); let c=await deferredPrompt.userChoice; deferredPrompt=null; if(c.outcome==='accepted') alert('✅ A instalar...'); }
+  else if(window.matchMedia('(display-mode: standalone)').matches){ alert('✅ Já está instalado!'); }
+  else { alert('Android: Menu ⋮ (3 pontos em cima) > Instalar app / Adicionar à tela inicial > Instalar'); }
+};
+window.installIPhone=()=>{ alert('iPhone - 1 clique:\n\n1. Clica em Partilhar ⬆️ (em baixo no Safari)\n2. Clica em "Adicionar à Tela Inicial"\n3. Clica em "Adicionar"\n\nPronto! Vai ficar o ícone MBM na tua tela, como app.'); };
+window.installApp=()=>{ installAndroid(); };
+window.showTab=(id,el)=>{ document.querySelectorAll('#mainApp .wrap > div').forEach(d=>d.classList.add('hidden')); document.getElementById('tab-'+id).classList.remove('hidden'); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); if(el) el.classList.add('active'); };
+window.togglePay=(id,el)=>{
+  document.querySelectorAll('.payDetail').forEach(d=>d.classList.add('hidden'));
+  document.querySelectorAll('.payMethod').forEach(m=>m.classList.remove('active'));
+  document.getElementById('pay-'+id).classList.remove('hidden'); el.classList.add('active');
+};
+window.copyText=async(txt)=>{
+  try{ await navigator.clipboard.writeText(txt); alert('✅ Copiado: '+txt); }catch(e){ let ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); alert('✅ Copiado: '+txt); }
+};
+window.loginUser=async()=>{
+  let nome=document.getElementById('nomeInput').value.trim();
+  let numero=document.getElementById('numeroInput').value.replace(/\s+/g,'').replace(/^\+258/,'');
+  if(nome.length<3){ document.getElementById('loginError').innerText='Escreve o teu nome completo'; return; }
+  if(!/^(8[2345]\d{7})$/.test(numero)){ document.getElementById('loginError').innerText='Número inválido. Ex: 842835675 (9 dígitos, começa com 82,83,84,85)'; return; }
+  localStorage.setItem('mbm_name',nome); localStorage.setItem('mbm_phone',numero);
+  try{ await push(ref(db,'users'),{name:nome,phone:numero,lastLogin:Date.now()}); }catch(e){}
+  updateLoginUI();
+};
+window.logoutUser=()=>{ localStorage.removeItem('mbm_name'); localStorage.removeItem('mbm_phone'); localStorage.removeItem('mbm_unlimited'); updateLoginUI(); };
+function updateLoginUI(){
+  let n=localStorage.getItem('mbm_name'), p=localStorage.getItem('mbm_phone');
+  if(n && p){
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+    document.getElementById('userName').innerText=n;
+    document.getElementById('loggedName').innerText=n; document.getElementById('loggedPhone').innerText=p;
+    document.getElementById('payNome').value=n+' - '+p; document.getElementById('fbNome').value=n; document.getElementById('recNome').value=n;
+  } else {
+    document.getElementById('loginScreen').classList.remove('hidden');
+    document.getElementById('mainApp').classList.add('hidden');
+    document.getElementById('userName').innerText='Ouvinte';
+  }
+}
+window.saveName=()=>{ loginUser(); };
+function render(){
+  document.getElementById('freeCount').innerText=freeUsed;
+  document.getElementById('planBadge').innerText=isUnlimited?'ILIMITADO ✅':'GRÁTIS';
+  document.getElementById('featured').innerHTML=allTracks.slice(0,6).map((t,i)=>`<div class="album" onclick="playTrack(${i})"><img src="${t.cover||'https://via.placeholder.com/300/FFD700/1A0F2E?text=MBM'}"><b>${t.title}</b><small>${t.artist||''}</small></div>`).join('')||'Sem músicas ainda - sobe a primeira no ADM!';
+  let albums={}; allTracks.forEach(t=>{ if(!albums[t.album||'Single']) albums[t.album||'Single']=t; });
+  document.getElementById('albumsGrid').innerHTML=Object.entries(albums).map(([name,t])=>`<div class="album" onclick="showTab('tracks')"><img src="${t.cover||'https://via.placeholder.com/300/FFD700/1A0F2E?text=MBM'}"><b>${name}</b><small>${t.artist||''}</small></div>`).join('')||'Sem álbuns';
+  document.getElementById('tracksList').innerHTML=allTracks.map((t,i)=>`<div class="track"><img src="${t.cover||'https://via.placeholder.com/100/FFD700/1A0F2E?text=MBM'}"><div><b>${t.title}</b><small>${t.artist||''} • ${t.album||''}</small></div><button class="playBtn" onclick="playTrack(${i})">▶</button></div>`).join('')||'Sem faixas';
+  let admEl=document.getElementById('adminTracks'); if(admEl){ admEl.innerHTML=allTracks.map((t,i)=>`<div class="track"><img src="${t.cover||'https://via.placeholder.com/100/FFD700/1A0F2E?text=MBM'}"><div><b>${t.title}</b><small>${t.artist||''} • ${t.album||''}</small></div><button class="btn btn-red" onclick="deleteTrack('${allTracksKeys[i]}')">Apagar</button></div>`).join('')||'Sem músicas ainda'; }
+}
+window.playTrack=(i)=>{
+  if(!isUnlimited && freeUsed>=3){ alert('Acabaste as 3 grátis! Vai a Planos, paga e espera ADM aprovar.'); showTab('pay'); return; }
+  currentIdx=i; let t=allTracks[i]; let a=document.getElementById('audio'); a.src=t.url; a.play();
+  document.getElementById('player').style.display='flex'; document.getElementById('pTitle').innerText=t.title; document.getElementById('pArtist').innerText=t.artist||''; document.getElementById('pCover').src=t.cover||'https://via.placeholder.com/100/FFD700/1A0F2E?text=MBM';
+  if(!isUnlimited){ freeUsed++; localStorage.setItem('mbm_free',freeUsed); document.getElementById('freeCount').innerText=freeUsed; }
+};
+window.togglePlay=()=>{ let a=document.getElementById('audio'); a.paused?a.play():a.pause(); };
+window.closePlayer=()=>{ document.getElementById('audio').pause(); document.getElementById('player').style.display='none'; };
+window.sendOpiniao=async()=>{ let n=document.getElementById('fbNome').value, txt=document.getElementById('fbOpiniao').value; if(!txt) return alert('Escreve a opinião'); await push(ref(db,'opinions'),{name:n,text:txt,created:Date.now()}); alert('Opinião enviada ao ADM ✅'); document.getElementById('fbOpiniao').value=''; };
+window.sendReclamacao=async()=>{ let n=document.getElementById('recNome').value, txt=document.getElementById('recTexto').value; if(!txt) return alert('Escreve a reclamação'); await push(ref(db,'complaints'),{name:n,text:txt,created:Date.now()}); alert('Reclamação enviada ao ADM ✅'); document.getElementById('recTexto').value=''; };
+window.requestPayment=async()=>{ let plan=document.getElementById('planSelect').value, nome=document.getElementById('payNome').value, refTxt=document.getElementById('payRef').value; if(!nome||!refTxt) return alert('Preenche nome e referência'); await push(ref(db,'paymentRequests'),{name:nome,plan,ref:refTxt,status:'PENDENTE',created:Date.now()}); document.getElementById('payStatus').innerText='⏳ Pedido enviado! Aguarda aprovação do ADM. NÃO tens acesso ainda.'; alert('Pedido PENDENTE. ADM vai verificar.'); };
+window.checkApproval=async()=>{ let nome=document.getElementById('checkNome').value.trim().toLowerCase(); if(!nome) return alert('Escreve o nome'); let snap=await get(ref(db,'paymentRequests')); let found=false; snap.forEach(c=>{ let v=c.val(); if(v.name && v.name.trim().toLowerCase()===nome && v.status==='APROVADO') found=true; }); if(found){ localStorage.setItem('mbm_unlimited','1'); isUnlimited=true; render(); alert('✅ APROVADO! Agora tens ILIMITADO!'); } else { alert('⏳ Ainda não aprovado ou nome diferente. Fala com ADM.'); } };
+async function uploadToCloudinary(file, type){
+  let fd=new FormData(); fd.append('file', file); fd.append('upload_preset', PRESET); fd.append('folder','mbm_music');
+  let res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${type}/upload`,{method:'POST',body:fd});
+  let j=await res.json(); if(!j.secure_url) throw new Error(j.error?.message||'Erro Cloudinary'); return j.secure_url;
+}
+window.uploadMusic=async()=>{
+  let title=document.getElementById('upTitle').value, artist=document.getElementById('upArtist').value, album=document.getElementById('upAlbum').value;
+  let file=document.getElementById('upFile').files[0]; let coverFile=document.getElementById('upCoverFile').files[0];
+  if(!title||!file) return alert('Título + ficheiro MP3 são obrigatórios');
+  document.getElementById('uploadStatus').innerText='⏳ A subir música para a nuvem... espera, não feches...';
+  try{
+    let url=await uploadToCloudinary(file,'video');
+    let cover='';
+    if(coverFile){ document.getElementById('uploadStatus').innerText='⏳ A subir capa...'; cover=await uploadToCloudinary(coverFile,'image'); }
+    await push(ref(db,'tracks'),{title,artist,album,cover,url,created:Date.now()});
+    document.getElementById('uploadStatus').innerText='✅ Subiu com sucesso! Já aparece para todos!';
+    document.getElementById('upTitle').value=''; document.getElementById('upFile').value=''; document.getElementById('upCoverFile').value='';
+  }catch(e){ document.getElementById('uploadStatus').innerText='❌ Erro: '+e.message; }
+};
+window.deleteTrack=async(id)=>{ if(!confirm('Apagar esta música?')) return; await remove(ref(db,'tracks/'+id)); alert('Apagada!'); };
+window.loginAdmin=()=>{ let nome=document.getElementById('adminNome').value.trim().toLowerCase(); let numero=document.getElementById('adminNumero').value.replace(/\s+/g,''); if((nome==='michael' || nome==='michael mambo' || nome==='michael benedito') && (numero==='842835675' || numero==='258842835675' || numero==='+258842835675')){ document.getElementById('adminArea').classList.remove('hidden'); loadAdmin(); alert('Bem-vindo ADM Michael ✅ - Tens acesso total de novo!'); } else { alert('Nome ou número errado. Usa Nome: Michael / Número: 842835675'); } };
+window.logoutAdmin=()=>{ document.getElementById('adminArea').classList.add('hidden'); };
+async function loadAdmin(){
+  let snap=await get(ref(db,'paymentRequests')); let data=snap.val()||{};
+  document.getElementById('requestsList').innerHTML=Object.entries(data).map(([k,v])=>`<div class="track"><div><b>${v.name} - ${v.plan}</b><small>Ref: ${v.ref} • ${v.status}</small></div>${v.status==='PENDENTE'?`<button class="btn btn-green" onclick="approveReq('${k}')">Aprovar ✅</button><button class="btn btn-red" onclick="rejectReq('${k}')">Rejeitar</button>`:''}</div>`).join('')||'Sem pedidos';
+  let us=await get(ref(db,'users')); let usd=us.val()||{}; let seen={}; let list=Object.values(usd).filter(u=>{ if(seen[u.phone]) return false; seen[u.phone]=1; return true; }); document.getElementById('usersList').innerHTML=list.map(u=>`<p style="font-size:13px">• <b>${u.name}</b> - ${u.phone}</p>`).join('')||'Nenhum ouvinte logado ainda';
+  let op=await get(ref(db,'opinions')); let opd=op.val()||{}; document.getElementById('adminOpinions').innerHTML=Object.values(opd).map(o=>`<p style="font-size:13px">• <b>${o.name}</b>: ${o.text}</p>`).join('')||'Sem opiniões';
+  let co=await get(ref(db,'complaints')); let cod=co.val()||{}; document.getElementById('adminComplaints').innerHTML=Object.values(cod).map(o=>`<p style="font-size:13px">• <b>${o.name}</b>: ${o.text}</p>`).join('')||'Sem reclamações';
+  render();
+}
+window.approveReq=async(id)=>{ await update(ref(db,'paymentRequests/'+id),{status:'APROVADO'}); alert('Aprovado! Diz ao ouvinte para ir em Planos > Verificar Minha Aprovação com o mesmo nome.'); loadAdmin(); };
+window.rejectReq=async(id)=>{ await update(ref(db,'paymentRequests/'+id),{status:'REJEITADO'}); loadAdmin(); };
+onValue(ref(db,'tracks'), snap=>{ let d=snap.val()||{}; allTracksKeys=Object.keys(d); allTracks=Object.values(d); render(); });
+onValue(ref(db,'opinions'), snap=>{ let d=snap.val()||{}; document.getElementById('opinionsList').innerHTML=Object.values(d).map(o=>`<p style="font-size:13px">• <b>${o.name}</b>: ${o.text}</p>`).join('')||'Sem opiniões'; });
+updateLoginUI();
+render();
+</script>
+</body>
+</html>
